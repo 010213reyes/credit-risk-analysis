@@ -352,8 +352,28 @@ Variable más importante: Se espera que PAY_0 (estado de pago del mes más recie
 
 Rechazo de H0: Se confirmará la relación entre las variables y el default.
 
-11. Resultados obtenidos (se llenarán tras la ejecución)
+11. Resultados obtenidos 
 Esta sección se completará con los valores numéricos reales después de correr los notebooks.
+
+## 📉 Resultados obtenidos
+
+Después de entrenar y evaluar los tres modelos, se obtuvieron las siguientes métricas sobre el conjunto de prueba:
+
+| Modelo | Accuracy | Precision | Recall | F1-Score | AUC-ROC |
+|--------|----------|-----------|--------|----------|---------|
+| **Regresión Logística** | 0.8078 | 0.6883 | 0.2396 | 0.3555 | **0.7076** |
+| **Random Forest** | 0.8173 | 0.6667 | 0.3482 | 0.4574 | **0.7750** |
+| **XGBoost** | 0.8188 | 0.6600 | 0.3730 | 0.4766 | **0.7779** |
+
+### Análisis de resultados
+- **Mejor modelo:** XGBoost alcanzó el AUC más alto (0.7779), superando a Random Forest (0.7750) y a la Regresión Logística (0.7076). Esto confirma que las relaciones entre las variables y el default no son completamente lineales, y que los métodos de ensemble capturan mejor la complejidad.
+- **Recall:** XGBoost también obtuvo el mejor recall (0.3730), lo que significa que es el más sensible para detectar casos de default (importante para minimizar falsos negativos).
+- **Precision:** La Regresión Logística tuvo la mejor precisión (0.6883), pero a costa de un recall mucho más bajo.
+- **Desbalanceo de clases:** Los valores de recall son relativamente bajos (todos < 0.4) debido al desbalanceo inherente del dataset (~22% de default). Esto sugiere que se podría mejorar con técnicas de balanceo (SMOTE, sobremuestreo) en trabajos futuros.
+
+### Conclusión principal
+El modelo **XGBoost** es el más recomendado para este problema, ya que equilibra mejor la detección de incumplimientos (Recall) y la precisión general (AUC). Se sugiere implementarlo en un entorno productivo, monitoreando su desempeño y actualizándolo periódicamente.
+
 
 12. Conclusiones finales (borrador)
 El modelo XGBoost demostró ser el más efectivo para predecir el incumplimiento, con un AUC de X.XX.
@@ -364,30 +384,21 @@ Se recomienda implementar el modelo en producción, monitoreando su desempeño y
 
 El uso de este modelo podría reducir la tasa de morosidad en un Y% si se aplica en la aprobación de créditos.
 
-13. Recomendaciones para agentes (división de tareas)
-Para facilitar el trabajo colaborativo, se sugiere asignar:
 
-Agente 1 (EDA y Preprocesamiento): Responsable del Notebook 1. Debe entregar datos limpios y escalados, además de un informe visual del EDA.
 
-Agente 2 (Modelado y Evaluación): Responsable del Notebook 2. Entrena los tres modelos, optimiza hiperparámetros y genera métricas y matrices de confusión.
-
-Agente 3 (Resultados y Conclusiones): Responsable del Notebook 3. Genera curvas ROC, importancia de variables, redacta conclusiones y recomendaciones de negocio.
-
-Agente 4 (Documentación y coordinación): Actualiza README.md, asegura coherencia entre notebooks, gestiona el repositorio y prepara el informe final.
-
-14. Instalación y requisitos
+13. Instalación y requisitos
 Crear un entorno virtual e instalar:
 
 bash
 pip install pandas numpy matplotlib seaborn scikit-learn xgboost openpyxl joblib jupyter
 Guardar en requirements.txt con pip freeze > requirements.txt.
 
-15. Anexos
+14. Anexos
 Enlace al dataset: UCI
 
 Referencia bibliográfica: Yeh, I. C., & Lien, C. H. (2009). The comparisons of data mining techniques for the predictive accuracy of probability of default of credit card clients. Expert Systems with Applications, 36(2), 2473-2480.
 
-16. Notas adicionales
+15. Notas adicionales
 El proyecto está diseñado para ejecutarse en un entorno local con Jupyter Lab.
 
 Se recomienda mantener el control de versiones con Git y actualizar el README con los resultados finales.
